@@ -52,7 +52,9 @@ static bool cartesian_is_ieee() {
 	std::normal_distribution<double> g(0, 1);
 	using ieee::r;
 	for (int i = 0; i < 20000; ++i) {
-		Cartesian a(g(rng), g(rng), g(rng)), b(g(rng), g(rng), g(rng));
+		const double ax = g(rng), ay = g(rng), az = g(rng);
+		const double bx = g(rng), by = g(rng), bz = g(rng);
+		Cartesian a(ax, ay, az), b(bx, by, bz);
 		if (a.norm() != r(std::sqrt(r(r(r(a.x * a.x) + r(a.y * a.y)) + r(a.z * a.z))))) return false;
 		if ((a ^ b).x != r(r(a.y * b.z) - r(b.y * a.z))) return false;
 		if (a * b != r(r(r(a.x * b.x) + r(a.y * b.y)) + r(a.z * b.z))) return false;
@@ -152,7 +154,10 @@ int main(int argc, char** argv) {
 		double x = g(rng), y = g(rng), z = g(rng);
 		bool names = (i % 8) == 0;
 		check_normalized(x, y, z, names, true);
-		if ((i & 7) == 1) check(u(rng), u(rng), u(rng), names, true);
+		if ((i & 7) == 1) {
+			const double ux = u(rng), uy = u(rng), uz = u(rng);
+			check(ux, uy, uz, names, true);
+		}
 	}
 
 	// Points on the start-trixel great-circle boundaries (an axis plane) and
@@ -184,7 +189,8 @@ int main(int argc, char** argv) {
 		const Cartesian pts[] = {v0, v1, v2, m01, m12};
 		for (const auto& q : pts) {
 			check(q.x, q.y, q.z, true);
-			check_normalized(q.x + 1e-12 * g(rng), q.y + 1e-12 * g(rng), q.z + 1e-12 * g(rng), false);
+			const double dx = g(rng), dy = g(rng), dz = g(rng);
+			check_normalized(q.x + 1e-12 * dx, q.y + 1e-12 * dy, q.z + 1e-12 * dz, false);
 		}
 		// A point on the edge v0-v1 (a great-circle arc).
 		double t01 = std::uniform_real_distribution<double>(0, 1)(rng);

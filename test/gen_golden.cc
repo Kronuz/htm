@@ -49,7 +49,8 @@ int main() {
 
 	// Random points on the sphere.
 	for (int i = 0; i < 96; ++i) {
-		add_normalized(g(rng), g(rng), g(rng));
+		const double x = g(rng), y = g(rng), z = g(rng);
+		add_normalized(x, y, z);
 	}
 
 	// Trixel vertices and edge midpoints at random levels, exact and one ulp off in each coordinate.

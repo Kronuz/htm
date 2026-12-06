@@ -179,7 +179,8 @@ int main() {
 	std::mt19937_64 rng(20261119);
 	std::normal_distribution<double> g(0, 1);
 	for (int i = 0; i < 50000; ++i) {
-		Cartesian p(g(rng), g(rng), g(rng));
+		const double x = g(rng), y = g(rng), z = g(rng);
+		Cartesian p(x, y, z);
 		p.normalize();
 		uint64_t id = HTM::getId(p);
 		for (double radius : {1.0, 3.0}) {
